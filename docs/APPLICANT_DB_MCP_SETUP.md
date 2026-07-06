@@ -16,7 +16,7 @@ MCP_ApplicantDB is a specialized Model Context Protocol server that provides a b
    export DB_HOST=localhost
    export DB_PORT=3306
    export DB_USER=root
-   export DB_PASSWORD=Tek@12345
+   export DB_PASSWORD=your_db_password_here
    export DB_NAME=test_db
    ```
 
@@ -25,7 +25,7 @@ MCP_ApplicantDB is a specialized Model Context Protocol server that provides a b
    DB_HOST=localhost
    DB_PORT=3306
    DB_USER=root
-   DB_PASSWORD=Tek@12345
+   DB_PASSWORD=your_db_password_here
    DB_NAME=test_db
    ```
 
@@ -54,7 +54,7 @@ Add to `.claude/settings.json`:
         "DB_HOST": "localhost",
         "DB_PORT": "3306",
         "DB_USER": "root",
-        "DB_PASSWORD": "Tek@12345",
+        "DB_PASSWORD": "your_db_password_here",
         "DB_NAME": "test_db"
       }
     }

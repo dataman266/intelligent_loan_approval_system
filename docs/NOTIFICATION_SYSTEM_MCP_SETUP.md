@@ -80,7 +80,7 @@ Database credentials configured via .claude/settings.json:
       "DB_HOST": "localhost",
       "DB_PORT": "3306",
       "DB_USER": "root",
-      "DB_PASSWORD": "Tek@12345",
+      "DB_PASSWORD": "your_db_password_here",
       "DB_NAME": "test_db"
     }
   }

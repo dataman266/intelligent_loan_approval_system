@@ -29,7 +29,7 @@ class MCPApplicantDBClient:
         self.db_config = {
             "host": os.getenv("DB_HOST", "localhost"),
             "user": os.getenv("DB_USER", "root"),
-            "password": os.getenv("DB_PASSWORD", "Tek@12345"),
+            "password": os.getenv("DB_PASSWORD", ""),
             "database": os.getenv("DB_NAME", "test_db"),
             "port": int(os.getenv("DB_PORT", "3306")),
             "charset": "utf8mb4",

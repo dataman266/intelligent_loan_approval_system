@@ -21,7 +21,7 @@ The **Intelligent Loan Approval System** has undergone a comprehensive security 
 
 ### 1. Hardcoded ANTHROPIC_API_KEY in `.env`
 **Status**: ✅ FIXED
-- **Before**: `ANTHROPIC_API_KEY='sk-8P8PeAdYdfvWeeFphmN4Xg'`
+- **Before**: `ANTHROPIC_API_KEY='sk-REDACTED-ROTATE-THIS-KEY'`
 - **After**: `ANTHROPIC_API_KEY=your_api_key_here` (placeholder)
 
 ### 2. Hardcoded API Key in `Python_program.py`
