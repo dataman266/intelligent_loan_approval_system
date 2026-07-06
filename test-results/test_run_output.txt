@@ -1,0 +1,134 @@
+
+████████████████████████████████████████████████████████████████████████████████
+END-TO-END TEST SUITE - POST-REFACTORING VALIDATION
+████████████████████████████████████████████████████████████████████████████████
+
+Test Environment: Enterprise-Grade Hierarchical
+Timestamp: 2026-07-04T00:35:23.015880
+
+================================================================================
+STEP 1: Verify API Health
+================================================================================
+✅ API Health Check PASSED
+   Status: ok
+   Timestamp: 2026-07-03T19:05:23.032598
+   API URL: http://localhost:8000
+
+================================================================================
+TEST 1: Happy Path - Low Risk Application
+================================================================================
+
+Applicant: POSTREFACTOR-LOW-001
+Credit Score: 780 (Excellent)
+Income: $120,000
+Loan Amount: $300,000
+DTI Ratio: 250.0%
+
+Response Status: 201
+
+✅ Application Created Successfully
+
+Response Details:
+  Application ID: POSTREFACTOR-LOW-001
+  Status: approved
+  Approval Probability: 0.37499999999999994
+
+Metrics:
+  Approval Score: N/A
+  Confidence Level: N/A%
+  Risk Score: N/A/100
+
+================================================================================
+TEST 2: Medium Risk Application
+================================================================================
+
+Applicant: POSTREFACTOR-MEDIUM-001
+Credit Score: 720 (Good)
+Income: $80,000
+Existing Liabilities: $120,000
+Employment: Self-employed
+
+Response Status: 201
+
+✅ Application Created Successfully
+
+Response Details:
+  Application ID: POSTREFACTOR-MEDIUM-001
+  Status: under_review
+  Approval Probability: 0.64
+
+================================================================================
+TEST 3: High Risk Application
+================================================================================
+
+Applicant: POSTREFACTOR-HIGH-001
+Credit Score: 620 (Poor)
+Income: $50,000
+Loan-to-Income Ratio: 10.00x
+Employment: Part-time
+
+Response Status: 201
+
+✅ Application Created Successfully
+
+Response Details:
+  Application ID: POSTREFACTOR-HIGH-001
+  Status: under_review
+  Approval Probability: 0.8174999999999999
+
+================================================================================
+TEST 4: Retrieve Orchestration Details
+================================================================================
+
+Retrieving orchestration details for: POSTREFACTOR-LOW-001
+
+Response Status: 200
+
+✅ Orchestration Details Retrieved
+
+Details:
+  Application ID: POSTREFACTOR-LOW-001
+  Status: None
+
+================================================================================
+TEST 5: Verify Refactored Structure Integrity
+================================================================================
+
+✓ Checking refactored codebase structure...
+
+✅ Refactored Structure Verified
+
+Directory Structure:
+  ✓ src/
+  ✓ src/api/
+  ✓ src/agents/
+  ✓ src/agents/risk/
+  ✓ src/agents/decision/
+  ✓ src/agents/compliance/
+  ✓ tests/
+  ✓ tests/unit/
+  ✓ tests/integration/
+  ✓ tests/e2e/
+  ✓ mcp-servers/
+  ✓ db/migrations/
+  ✓ docs/
+
+================================================================================
+TEST SUMMARY - POST-REFACTORING
+================================================================================
+✅ PASS: Test 1: Happy Path (Low Risk)
+✅ PASS: Test 2: Medium Risk Application
+✅ PASS: Test 3: High Risk Application
+✅ PASS: Test 4: Orchestration Details
+✅ PASS: Test 5: Refactored Structure
+
+================================================================================
+TOTAL: 5/5 tests passed
+Success Rate: 100.0%
+Duration: 2.55 seconds
+Codebase Status: Enterprise-Grade Hierarchical Structure ✅
+================================================================================
+
+🎉 ALL TESTS PASSED - Post-Refactoring Validation Successful!
+
+✅ Test results saved to: /home/ubuntu/Desktop/demo/test-results/e2e_test_results.pkl

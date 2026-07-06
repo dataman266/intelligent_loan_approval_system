@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.110.0",
+    "mysql2": "^3.22.5",
+    "tsx": "^4.22.5",
+    "typescript": "^6.0.3"
+  }
+}

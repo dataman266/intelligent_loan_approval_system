@@ -1,0 +1,59 @@
+{
+  "mcpServers": {
+    "mysql": {
+      "command": "tsx",
+      "args": ["/home/ubuntu/Desktop/demo/mysql-mcp.ts"],
+      "env": {
+        "DB_HOST": "localhost",
+        "DB_PORT": "3306",
+        "DB_USER": "root",
+        "DB_PASSWORD": "Tek@12345",
+        "DB_NAME": "test"
+      }
+    },
+    "applicant-db": {
+      "command": "tsx",
+      "args": ["/home/ubuntu/Desktop/demo/applicant-db-mcp.ts"],
+      "env": {
+        "DB_HOST": "localhost",
+        "DB_PORT": "3306",
+        "DB_USER": "root",
+        "DB_PASSWORD": "Tek@12345",
+        "DB_NAME": "test_db"
+      }
+    },
+    "risk-rules-db": {
+      "command": "tsx",
+      "args": ["/home/ubuntu/Desktop/demo/risk-rules-db-mcp.ts"],
+      "env": {
+        "DB_HOST": "localhost",
+        "DB_PORT": "3306",
+        "DB_USER": "root",
+        "DB_PASSWORD": "Tek@12345",
+        "DB_NAME": "test_db"
+      }
+    },
+    "decision-synthesis": {
+      "command": "tsx",
+      "args": ["/home/ubuntu/Desktop/demo/decision-synthesis-mcp.ts"],
+      "env": {
+        "DB_HOST": "localhost",
+        "DB_PORT": "3306",
+        "DB_USER": "root",
+        "DB_PASSWORD": "Tek@12345",
+        "DB_NAME": "test_db"
+      }
+    },
+    "notification-system": {
+      "command": "tsx",
+      "args": ["/home/ubuntu/Desktop/demo/notification-system-mcp.ts"],
+      "env": {
+        "DB_HOST": "localhost",
+        "DB_PORT": "3306",
+        "DB_USER": "root",
+        "DB_PASSWORD": "Tek@12345",
+        "DB_NAME": "test_db"
+      }
+    }
+  }
+}

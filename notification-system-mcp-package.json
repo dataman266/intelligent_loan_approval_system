@@ -1,0 +1,19 @@
+{
+  "name": "notification-system-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for compliance notifications and case management",
+  "main": "notification-system-mcp.ts",
+  "scripts": {
+    "start": "tsx notification-system-mcp.ts",
+    "build": "tsc notification-system-mcp.ts --target ES2020 --module commonjs",
+    "dev": "tsx watch notification-system-mcp.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "mysql2": "^3.6.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "typescript": "^5.2.0"
+  }
+}

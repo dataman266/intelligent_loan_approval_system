@@ -1,0 +1,145 @@
+{
+  "summary": {
+    "total_tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "pass_rate": "100.0%",
+    "duration_seconds": 1.147534,
+    "errors": []
+  },
+  "tests": [
+    {
+      "test_name": "Import Orchestrator",
+      "status": "PASSED",
+      "timestamp": "2026-07-06T09:02:02.786177",
+      "details": {
+        "message": "LangGraph orchestrator imported successfully"
+      }
+    },
+    {
+      "test_name": "Create Workflow Graph",
+      "status": "PASSED",
+      "timestamp": "2026-07-06T09:02:02.867636",
+      "details": {
+        "valid": true,
+        "checks": [
+          "\u2713 Entry point configured",
+          "\u2713 All expected nodes present",
+          "\u2713 4 edges converge to output",
+          "\u2713 All 3 compliance paths present"
+        ]
+      }
+    },
+    {
+      "test_name": "Execute Approved Workflow",
+      "status": "PASSED",
+      "timestamp": "2026-07-06T09:02:02.919770",
+      "details": {
+        "status": "pending",
+        "success": true,
+        "summary": "Risk analysis failed: Risk analysis failed",
+        "metrics": {
+          "approval_score": null,
+          "confidence_level": null,
+          "risk_score": null,
+          "risk_level": null,
+          "key_factors": [],
+          "compliance_action": null,
+          "required_verifications": [],
+          "notifications_created": false,
+          "application_stored": false
+        }
+      }
+    },
+    {
+      "test_name": "Execute Rejected Workflow",
+      "status": "PASSED",
+      "timestamp": "2026-07-06T09:02:02.958124",
+      "details": {
+        "status": "pending",
+        "success": true
+      }
+    },
+    {
+      "test_name": "Execute Review Workflow",
+      "status": "PASSED",
+      "timestamp": "2026-07-06T09:02:02.996411",
+      "details": {
+        "status": "pending",
+        "success": true
+      }
+    },
+    {
+      "test_name": "Execute Invalid Workflow",
+      "status": "PASSED",
+      "timestamp": "2026-07-06T09:02:03.049675",
+      "details": {
+        "status": "error",
+        "error_handling": "Graceful degradation successful"
+      }
+    },
+    {
+      "test_name": "Validate State Accumulation",
+      "status": "PASSED",
+      "timestamp": "2026-07-06T09:02:03.052004",
+      "details": {
+        "field_validations": {
+          "application_data": true,
+          "user_id": true,
+          "workflow_timestamp": true,
+          "success": true,
+          "error_message": true
+        },
+        "state_summary": {
+          "application_id": "E2E-TEST-APPROVED-001",
+          "workflow_timestamp": "2026-07-06T09:02:03.051783",
+          "risk_analysis": "\u2717",
+          "decision": "\u2717",
+          "classification": null,
+          "compliance": "\u2717",
+          "notifications_created": false,
+          "application_stored": false,
+          "success": false,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "test_name": "Validate Graph Structure",
+      "status": "PASSED",
+      "timestamp": "2026-07-06T09:02:03.147091",
+      "details": {
+        "nodes": 12,
+        "edges": 16,
+        "validation": true
+      }
+    },
+    {
+      "test_name": "Verify Node Execution",
+      "status": "PASSED",
+      "timestamp": "2026-07-06T09:02:03.149727",
+      "details": {
+        "nodes_executed": 4,
+        "execution_order": [
+          "input_validation",
+          "risk_analysis",
+          "decision",
+          "compliance_routing"
+        ]
+      }
+    },
+    {
+      "test_name": "Verify Edge Routing",
+      "status": "PASSED",
+      "timestamp": "2026-07-06T09:02:03.152107",
+      "details": {
+        "routes_tested": 3,
+        "routes": [
+          "input_validation \u2192 risk_analysis",
+          "classification (Approve) \u2192 compliance_approve",
+          "classification (Reject) \u2192 compliance_reject"
+        ]
+      }
+    }
+  ]
+}

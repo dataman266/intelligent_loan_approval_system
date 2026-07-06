@@ -1,0 +1,19 @@
+{
+  "name": "decision-synthesis-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for loan decision synthesis and rules",
+  "main": "decision-synthesis-mcp.ts",
+  "scripts": {
+    "start": "tsx decision-synthesis-mcp.ts",
+    "build": "tsc decision-synthesis-mcp.ts --target ES2020 --module commonjs",
+    "dev": "tsx watch decision-synthesis-mcp.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "mysql2": "^3.6.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "typescript": "^5.2.0"
+  }
+}

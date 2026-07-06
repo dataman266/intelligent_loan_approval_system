@@ -1,0 +1,25 @@
+{
+  "name": "risk-rules-db-mcp",
+  "version": "1.0.0",
+  "description": "Risk Rules Database MCP Server",
+  "type": "module",
+  "main": "risk-rules-db-mcp.ts",
+  "scripts": {
+    "build": "tsc risk-rules-db-mcp.ts --target es2020 --module esnext --moduleResolution node",
+    "start": "node --loader ts-node/esm risk-rules-db-mcp.ts",
+    "dev": "tsx risk-rules-db-mcp.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "latest",
+    "mysql2": "^3.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "tsx": "^4.0.0",
+    "ts-node": "^10.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

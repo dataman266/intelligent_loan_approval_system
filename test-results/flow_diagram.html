@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Loan Approval System - Flow Diagram</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .header .timestamp {
+            font-size: 0.9em;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section h2 {
+            color: #1f2937;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .diagram-container {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .legend-item {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .legend-item h4 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .legend-item p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .component-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .component-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .component-card ul {
+            list-style-position: inside;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .component-card ul li {
+            margin-bottom: 5px;
+        }
+
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .step {
+            background: #f9fafb;
+            border: 2px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step .number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            line-height: 40px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .step h4 {
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .arrow {
+            text-align: center;
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .tech-stack {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            margin-top: 20px;
+        }
+
+        .tech-stack h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .tech-item {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tech-item strong {
+            color: #667eea;
+        }
+
+        .footer {
+            background: #f9fafb;
+            padding: 20px 40px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .mermaid svg {
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Intelligent Loan Approval System</h1>
+            <p class="subtitle">Enterprise-Grade Multi-Agent Workflow Architecture</p>
+            <p class="timestamp">Generated: 2026-07-04 02:47:39</p>
+        </div>
+
+        <div class="content">
+            <!-- Main Workflow Diagram -->
+            <div class="section">
+                <h2>📊 Complete Workflow Architecture</h2>
+                <div class="diagram-container">
+                    <div class="mermaid">
+                        graph TB
+                            A["👤 User Input<br/>Streamlit UI"] --> B["🌐 API Gateway<br/>FastAPI"]
+                            B --> C["🎭 Orchestration Engine<br/>Master Coordinator"]
+                            C --> D1["⚠️ Risk Analysis Agent<br/>Risk Assessment"]
+                            C --> D2["✅ Decision Agent<br/>Approval Decision"]
+                            C --> D3["📋 Compliance Agent<br/>Regulatory Check"]
+                            D1 --> E["🧠 LLM Synthesis<br/>Claude AI"]
+                            D2 --> E
+                            D3 --> E
+                            E --> F["📊 Result Aggregation<br/>Final Decision"]
+                            F --> G["🔄 Notification System<br/>MCP Server"]
+                            G --> H["💾 Database<br/>MySQL"]
+                            F --> I["✉️ Response to UI<br/>JSON Result"]
+                            I --> A
+                            style A fill:#e3f2fd
+                            style B fill:#f3e5f5
+                            style C fill:#fff3e0
+                            style D1 fill:#fce4ec
+                            style D2 fill:#e8f5e9
+                            style D3 fill:#f1f8e9
+                            style E fill:#ede7f6
+                            style F fill:#e0f2f1
+                            style G fill:#fff9c4
+                            style H fill:#ffccbc
+                            style I fill:#c8e6c9
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multi-Step Workflow -->
+            <div class="section">
+                <h2>🔄 7-Step Processing Pipeline</h2>
+                <div class="workflow-steps">
+                    <div class="step">
+                        <div class="number">1</div>
+                        <h4>User Input</h4>
+                        <p>Loan application submitted via Streamlit chatbot interface</p>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="step">
+                        <div class="number">2</div>
+                        <h4>Data Forwarding</h4>
+                        <p>FastAPI receives and validates application data</p>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="step">
+                        <div class="number">3</div>
+                        <h4>Orchestration</h4>
+                        <p>Master orchestration engine initiated</p>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="step">
+                        <div class="number">4</div>
+                        <h4>Agent Invocation</h4>
+                        <p>Risk, Decision, and Compliance agents called</p>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="step">
+                        <div class="number">5</div>
+                        <h4>Analysis</h4>
+                        <p>Each agent performs specialized analysis</p>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="step">
+                        <div class="number">6</div>
+                        <h4>LLM Synthesis</h4>
+                        <p>Claude AI synthesizes all analysis results</p>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="step">
+                        <div class="number">7</div>
+                        <h4>Decision Propagation</h4>
+                        <p>Final decision returned to UI and database</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Components -->
+            <div class="section">
+                <h2>🏗️ Core System Components</h2>
+                <div class="component-grid">
+                    <div class="component-card">
+                        <h3>⚠️ Risk Analysis Agent</h3>
+                        <ul>
+                            <li>Debt-to-Income (DTI) Ratio</li>
+                            <li>Credit Score Assessment</li>
+                            <li>Employment Stability</li>
+                            <li>Loan-to-Value (LTV) Ratio</li>
+                            <li>Risk Scoring (0-100)</li>
+                        </ul>
+                    </div>
+                    <div class="component-card">
+                        <h3>✅ Decision Agent</h3>
+                        <ul>
+                            <li>Approve/Deny Decision</li>
+                            <li>Confidence Scoring</li>
+                            <li>Decision Reasoning</li>
+                            <li>Approval Probability</li>
+                            <li>Risk Thresholds</li>
+                        </ul>
+                    </div>
+                    <div class="component-card">
+                        <h3>📋 Compliance Agent</h3>
+                        <ul>
+                            <li>Regulatory Compliance</li>
+                            <li>Legal Requirements Check</li>
+                            <li>Action Recommendations</li>
+                            <li>Audit Trail</li>
+                            <li>Policy Validation</li>
+                        </ul>
+                    </div>
+                    <div class="component-card">
+                        <h3>🎭 Orchestration Engine</h3>
+                        <ul>
+                            <li>Agent Sequencing</li>
+                            <li>Data Flow Management</li>
+                            <li>Result Aggregation</li>
+                            <li>Error Handling</li>
+                            <li>Workflow Execution</li>
+                        </ul>
+                    </div>
+                    <div class="component-card">
+                        <h3>🌐 API Gateway</h3>
+                        <ul>
+                            <li>REST Endpoints</li>
+                            <li>Request Validation</li>
+                            <li>Response Formatting</li>
+                            <li>Error Handling</li>
+                            <li>Rate Limiting</li>
+                        </ul>
+                    </div>
+                    <div class="component-card">
+                        <h3>💻 Streamlit UI</h3>
+                        <ul>
+                            <li>Chatbot Interface</li>
+                            <li>Real-time Updates</li>
+                            <li>Result Display</li>
+                            <li>Application History</li>
+                            <li>User Interactions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Communication Diagram -->
+            <div class="section">
+                <h2>🔗 Agent Communication Flow</h2>
+                <div class="diagram-container">
+                    <div class="mermaid">
+                        sequenceDiagram
+                            participant UI as Streamlit UI
+                            participant API as FastAPI
+                            participant ORCH as Orchestrator
+                            participant RISK as Risk Agent
+                            participant DEC as Decision Agent
+                            participant COMP as Compliance Agent
+                            participant LLM as Claude AI
+                            participant DB as Database
+                            
+                            UI->>API: Submit Application
+                            API->>ORCH: Initialize Workflow
+                            ORCH->>RISK: Analyze Risk Factors
+                            RISK->>DB: Fetch Credit Data
+                            DB-->>RISK: Credit Score
+                            RISK-->>ORCH: Risk Assessment Result
+                            ORCH->>DEC: Make Decision
+                            DEC->>LLM: Get AI Decision
+                            LLM-->>DEC: Decision + Reasoning
+                            DEC-->>ORCH: Decision Result
+                            ORCH->>COMP: Check Compliance
+                            COMP->>DB: Verify Regulations
+                            DB-->>COMP: Compliance Status
+                            COMP-->>ORCH: Compliance Result
+                            ORCH->>LLM: Synthesize All Results
+                            LLM-->>ORCH: Final Analysis
+                            ORCH->>DB: Save Results
+                            ORCH-->>API: Return Decision
+                            API-->>UI: Display Result
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Processing -->
+            <div class="section">
+                <h2>📥 Data Processing Pipeline</h2>
+                <div class="diagram-container">
+                    <div class="mermaid">
+                        graph LR
+                            A["📝 Input Validation<br/>Schema Check"] --> B["🔍 Data Enrichment<br/>Credit Score, DTI"]
+                            B --> C["⚖️ Risk Calculation<br/>Scoring Model"]
+                            C --> D["🎯 Decision Logic<br/>Threshold Analysis"]
+                            D --> E["✅ Compliance Check<br/>Regulatory Rules"]
+                            E --> F["📊 LLM Synthesis<br/>AI Analysis"]
+                            F --> G["💾 Result Storage<br/>Database Save"]
+                            G --> H["📤 Response Format<br/>JSON Response"]
+                            style A fill:#e3f2fd
+                            style B fill:#f3e5f5
+                            style C fill:#fce4ec
+                            style D fill:#e8f5e9
+                            style E fill:#f1f8e9
+                            style F fill:#ede7f6
+                            style G fill:#ffccbc
+                            style H fill:#c8e6c9
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Stack -->
+            <div class="section">
+                <h2>🛠️ Technology Stack</h2>
+                <div class="tech-stack">
+                    <h3>Backend & APIs</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item"><strong>FastAPI:</strong> REST API Framework</div>
+                        <div class="tech-item"><strong>Python 3.9+:</strong> Core Language</div>
+                        <div class="tech-item"><strong>Pydantic:</strong> Data Validation</div>
+                        <div class="tech-item"><strong>Uvicorn:</strong> ASGI Server</div>
+                    </div>
+                </div>
+
+                <div class="tech-stack">
+                    <h3>UI & Frontend</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item"><strong>Streamlit:</strong> Web UI Framework</div>
+                        <div class="tech-item"><strong>Python:</strong> Web Application</div>
+                        <div class="tech-item"><strong>Real-time:</strong> Live Updates</div>
+                        <div class="tech-item"><strong>Interactive:</strong> Chatbot Interface</div>
+                    </div>
+                </div>
+
+                <div class="tech-stack">
+                    <h3>AI & Machine Learning</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item"><strong>Claude AI:</strong> LLM Decision Making</div>
+                        <div class="tech-item"><strong>Anthropic SDK:</strong> API Integration</div>
+                        <div class="tech-item"><strong>Multi-Agent:</strong> Specialized Agents</div>
+                        <div class="tech-item"><strong>MCP:</strong> Model Context Protocol</div>
+                    </div>
+                </div>
+
+                <div class="tech-stack">
+                    <h3>Database & Storage</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item"><strong>MySQL:</strong> Primary Database</div>
+                        <div class="tech-item"><strong>MCP Servers:</strong> Data Services</div>
+                        <div class="tech-item"><strong>SQL Migrations:</strong> Schema Management</div>
+                        <div class="tech-item"><strong>Transaction Support:</strong> ACID Compliance</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Features -->
+            <div class="section">
+                <h2>✨ Key Features</h2>
+                <div class="component-grid">
+                    <div class="component-card">
+                        <h3>🤖 Multi-Agent Architecture</h3>
+                        <ul>
+                            <li>3 Specialized Agents</li>
+                            <li>Parallel Processing</li>
+                            <li>Result Synthesis</li>
+                            <li>Error Recovery</li>
+                        </ul>
+                    </div>
+                    <div class="component-card">
+                        <h3>📊 Real-time Analytics</h3>
+                        <ul>
+                            <li>Risk Scoring</li>
+                            <li>Approval Probability</li>
+                            <li>Compliance Status</li>
+                            <li>Performance Metrics</li>
+                        </ul>
+                    </div>
+                    <div class="component-card">
+                        <h3>🔐 Security & Compliance</h3>
+                        <ul>
+                            <li>Data Encryption</li>
+                            <li>Regulatory Compliance</li>
+                            <li>Audit Trails</li>
+                            <li>Access Control</li>
+                        </ul>
+                    </div>
+                    <div class="component-card">
+                        <h3>🚀 Scalability</h3>
+                        <ul>
+                            <li>Microservices</li>
+                            <li>Load Balancing</li>
+                            <li>Database Optimization</li>
+                            <li>API Rate Limiting</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🎯 Intelligent Loan Approval System - Enterprise-Grade Multi-Agent Architecture</p>
+            <p>Generated on 2026-07-04 at 02:47:39</p>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+        mermaid.contentLoaded();
+    </script>
+</body>
+</html>

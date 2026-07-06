@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tsx decision-synthesis-mcp.ts)",
+      "Bash(npm install *)",
+      "Bash(npx tsx *)",
+      "Read(//tmp/**)",
+      "Bash(pkill -9 -f \"decision-synthesis\")",
+      "Bash(mysql -u root -p\"Tek@12345\" test_db -e \"SELECT COUNT\\(*\\) as 'loan_decisions table created' FROM loan_decisions;\")",
+      "Bash(python *)",
+      "Bash(pkill -9 -f \"uvicorn bank_loan_api\")",
+      "Bash(cd /)",
+      "Bash(mv /home/ubuntu/Desktop/demo /home/ubuntu/Desktop/intelligent-loan-approval-system)"
+    ]
+  }
+}
