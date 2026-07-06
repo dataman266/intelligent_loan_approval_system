@@ -72,7 +72,7 @@ api_key = os.getenv("ANTHROPIC_API_KEY")
 db_password = os.getenv("DB_PASSWORD")
 
 # ❌ INCORRECT - Hardcoded (now fixed)
-# api_key = "sk-8P8PeAdYdfvWeeFphmN4Xg"
+# api_key = "sk-REDACTED-ROTATE-THIS-KEY"
 ```
 
 ### .gitignore Configuration

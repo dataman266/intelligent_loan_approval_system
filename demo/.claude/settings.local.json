@@ -6,7 +6,7 @@
       "Bash(npx tsx *)",
       "Read(//tmp/**)",
       "Bash(pkill -9 -f \"decision-synthesis\")",
-      "Bash(mysql -u root -p\"Tek@12345\" test_db -e \"SELECT COUNT\\(*\\) as 'loan_decisions table created' FROM loan_decisions;\")",
+      "Bash(mysql -u root -p\"your_db_password_here\" test_db -e \"SELECT COUNT\\(*\\) as 'loan_decisions table created' FROM loan_decisions;\")",
       "Bash(python *)",
       "Bash(pkill -9 -f \"uvicorn bank_loan_api\")",
       "Bash(cd /)",
